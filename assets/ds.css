@@ -3,36 +3,49 @@
    No italic cuts are loaded — italics are not used in this system. */
 :root{--font-display:"Libre Caslon Text",Georgia,"Times New Roman",serif;--font-ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
 :root{
-/* Farrow & Ball base — Mouse's Back body, Treron raised, Studio Green accent */
---mb:#6B6250;--treron:#7A7E6E;--jw:#EDEADC;--studio-green:#2B3E36;--studio-green-hover:#3A4F46;
+/* Farrow & Ball base — Mouse's Back body, Treron raised, Hague Blue CTA, Dayroom Yellow text accent */
+--mb:#6B6250;--treron:#7A7E6E;--jw:#EDEADC;
+--hague-blue:#263644;--hague-blue-hover:#324658;
+--dayroom-yellow:#E5D4A4;
+/* Legacy aliases retained */
+--studio-green:#263644;--studio-green-hover:#324658;
 /* Surfaces — unified dark warm palette, no light mode */
 --surface-base:#6B6250;--surface-raised:#7A7E6E;--surface-sunken:#5C5443;
 /* Dark surfaces retained for legacy on-deep usage — also Mouse's Back / Treron */
 --surface-deep:#6B6250;--surface-deep-raised:#7A7E6E;
 /* Text — James White everywhere; muted is James White at lower opacity */
 --text-primary:#EDEADC;--text-muted:rgba(237,234,220,.72);--text-inverse:#EDEADC;--text-inverse-muted:rgba(237,234,220,.72);
-/* Accent — Studio Green family (CTAs, hairline accents) */
---accent:#2B3E36;--accent-strong:#2B3E36;--accent-hover:#3A4F46;
+/* CTA color — Hague Blue (buttons, outlined buttons, focus) */
+--accent:#263644;--accent-strong:#263644;--accent-hover:#324658;
+/* Text accent — Dayroom Yellow (eyebrows, em emphasis, hovers, link default) */
+--text-accent:#E5D4A4;--text-accent-strong:#E5D4A4;
 /* Secondary (Treron for surfaces/subtle fills) */
---secondary:#7A7E6E;--secondary-strong:#2B3E36;
+--secondary:#7A7E6E;--secondary-strong:#263644;
 /* Named Farrow & Ball aliases */
 --mouses-back:#6B6250;--james-white:#EDEADC;
 --alabaster:#6B6250;--linen:#6B6250;--oat:#7A7E6E;--pine:#6B6250;--pine-raised:#7A7E6E;
---ink:#EDEADC;--terracotta:#2B3E36;--clay:#2B3E36;--sage:#7A7E6E;--sage-deep:#2B3E36;
+--ink:#EDEADC;--terracotta:#263644;--clay:#263644;--sage:#7A7E6E;--sage-deep:#263644;
 /* Hairlines — all James White at low opacity now since bg is dark */
 --rule-on-light:rgba(237,234,220,.18);--rule-on-dark:rgba(237,234,220,.18);
 /* Chip fill */
 --chip-fill:rgba(237,234,220,.1);
 /* Focus */
---focus-ring:#2B3E36;
+--focus-ring:#263644;
 }
 .on-deep{--text-body:var(--text-inverse);--text-quiet:var(--text-inverse-muted);--rule:var(--rule-on-dark);--accent-text:var(--accent);--secondary-text:var(--secondary);color:var(--text-inverse);-webkit-font-smoothing:antialiased}
 :root{--text-body:var(--text-primary);--text-quiet:var(--text-muted);--rule:var(--rule-on-light);--accent-text:var(--accent);--secondary-text:var(--secondary)}
 /* No italics anywhere — em tags render upright with normal weight */
 em,i,cite{font-style:normal}
-/* Secondary CTA (2px Studio Green outline) — target the known inline pattern */
-a[style*="border:1px solid rgba(42,38,34,.24)"],
-a[style*="border:1px solid rgba(237,234,220,.24)"]{border:2px solid #2B3E36!important;color:#EDEADC!important}
+/* CTA buttons: uppercase labels get vertical centering + 4px radius + flat line-height */
+a[style*="text-transform:uppercase"][style*="padding:"]{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  border-radius:4px!important;
+  line-height:1!important;
+}
+/* Secondary CTA (2px Hague Blue outline) — Hague Blue text to match border */
+a[style*="border:2px solid #263644"]{color:#263644!important}
 :root{
 /* Scale — 1.25 ratio, 16px base */
 --display-xl:64px;--display-xl-lh:1.05; /* @kind other */
