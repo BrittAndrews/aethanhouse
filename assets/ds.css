@@ -1,32 +1,38 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Inter:wght@400;500&display=swap");
-/* Only four cuts are licensed for use in this system: Cormorant Garamond 400 + 400 italic, Inter 400 + 500.
-   Do not load other weights. The families are served from Google Fonts (no self-hosted binaries). */
-:root{--font-display:"Cormorant Garamond",Georgia,"Times New Roman",serif;--font-ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+@import url("https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap");
+/* Farrow & Ball palette. Serif: Libre Caslon Text (display + occasional bold). Sans: Inter (ui, body).
+   No italic cuts are loaded — italics are not used in this system. */
+:root{--font-display:"Libre Caslon Text",Georgia,"Times New Roman",serif;--font-ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
 :root{
-/* Light surfaces */
---surface-base:#FAF6F0;--surface-raised:#F2EBE1;--surface-sunken:#E4D9C9;
-/* Dark surfaces */
---surface-deep:#1C2621;--surface-deep-raised:#24302A;
-/* Text */
---text-primary:#2A2622;--text-muted:#6B635B;--text-inverse:#F2EBE1;--text-inverse-muted:#A8A093;
-/* Accent — terracotta family */
---accent:#C87F55;--accent-strong:#985633;--accent-hover:#D9926A;
-/* Secondary — sage family */
---secondary:#8FA08D;--secondary-strong:#54634F;
-/* Named palette aliases (same values, brand names) */
---alabaster:#FAF6F0;--linen:#F2EBE1;--oat:#E4D9C9;--pine:#1C2621;--pine-raised:#24302A;
---ink:#2A2622;--terracotta:#C87F55;--clay:#985633;--sage:#8FA08D;--sage-deep:#54634F;
-/* Hairlines */
---rule-on-light:rgba(42,38,34,.12);--rule-on-dark:rgba(242,235,225,.14);
+/* Farrow & Ball base — Mouse's Back body, Treron raised, Studio Green accent */
+--mb:#6B6250;--treron:#7A7E6E;--jw:#EDEADC;--studio-green:#2B3E36;--studio-green-hover:#3A4F46;
+/* Surfaces — unified dark warm palette, no light mode */
+--surface-base:#6B6250;--surface-raised:#7A7E6E;--surface-sunken:#5C5443;
+/* Dark surfaces retained for legacy on-deep usage — also Mouse's Back / Treron */
+--surface-deep:#6B6250;--surface-deep-raised:#7A7E6E;
+/* Text — James White everywhere; muted is James White at lower opacity */
+--text-primary:#EDEADC;--text-muted:rgba(237,234,220,.72);--text-inverse:#EDEADC;--text-inverse-muted:rgba(237,234,220,.72);
+/* Accent — Studio Green family (CTAs, hairline accents) */
+--accent:#2B3E36;--accent-strong:#2B3E36;--accent-hover:#3A4F46;
+/* Secondary (Treron for surfaces/subtle fills) */
+--secondary:#7A7E6E;--secondary-strong:#2B3E36;
+/* Named Farrow & Ball aliases */
+--mouses-back:#6B6250;--james-white:#EDEADC;
+--alabaster:#6B6250;--linen:#6B6250;--oat:#7A7E6E;--pine:#6B6250;--pine-raised:#7A7E6E;
+--ink:#EDEADC;--terracotta:#2B3E36;--clay:#2B3E36;--sage:#7A7E6E;--sage-deep:#2B3E36;
+/* Hairlines — all James White at low opacity now since bg is dark */
+--rule-on-light:rgba(237,234,220,.18);--rule-on-dark:rgba(237,234,220,.18);
 /* Chip fill */
---chip-fill:rgba(143,160,141,.2);
+--chip-fill:rgba(237,234,220,.1);
 /* Focus */
---focus-ring:#C87F55;
+--focus-ring:#2B3E36;
 }
-/* Dark-surface scope: drop this class on any full-bleed pine section and text/rule
-   semantics flip. Warm accents are only legible here. */
 .on-deep{--text-body:var(--text-inverse);--text-quiet:var(--text-inverse-muted);--rule:var(--rule-on-dark);--accent-text:var(--accent);--secondary-text:var(--secondary);color:var(--text-inverse);-webkit-font-smoothing:antialiased}
-:root{--text-body:var(--text-primary);--text-quiet:var(--text-muted);--rule:var(--rule-on-light);--accent-text:var(--accent-strong);--secondary-text:var(--secondary-strong)}
+:root{--text-body:var(--text-primary);--text-quiet:var(--text-muted);--rule:var(--rule-on-light);--accent-text:var(--accent);--secondary-text:var(--secondary)}
+/* No italics anywhere — em tags render upright with normal weight */
+em,i,cite{font-style:normal}
+/* Secondary CTA (2px Studio Green outline) — target the known inline pattern */
+a[style*="border:1px solid rgba(42,38,34,.24)"],
+a[style*="border:1px solid rgba(237,234,220,.24)"]{border:2px solid #2B3E36!important;color:#EDEADC!important}
 :root{
 /* Scale — 1.25 ratio, 16px base */
 --display-xl:64px;--display-xl-lh:1.05; /* @kind other */
