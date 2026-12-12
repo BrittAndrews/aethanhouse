@@ -3,18 +3,18 @@
    No italic cuts are loaded — italics are not used in this system. */
 :root{--font-display:"Libre Caslon Text",Georgia,"Times New Roman",serif;--font-ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
 :root{
-/* Farrow & Ball base — Jitney body, Treron raised, Hague Blue CTA, Cola text */
---jitney:#E5D7B3;--treron:#7A7E6E;--cola:#4B3D2E;
+/* Farrow & Ball base — Skimming Stone body, Treron raised, Hague Blue CTA, Cola text, James White on CTA */
+--skimming-stone:#D3CDBF;--treron:#7A7E6E;--cola:#4B3D2E;--jw:#EDEADC;
 --hague-blue:#263644;--hague-blue-hover:#324658;
 /* Legacy aliases retained */
---mb:#E5D7B3;--jw:#4B3D2E;--dayroom-yellow:#4B3D2E;
+--jitney:#D3CDBF;--mb:#D3CDBF;--dayroom-yellow:#4B3D2E;
 --studio-green:#263644;--studio-green-hover:#324658;
-/* Surfaces — unified Jitney cream body with Treron cards */
---surface-base:#E5D7B3;--surface-raised:#7A7E6E;--surface-sunken:#D4C39B;
-/* Legacy deep surfaces now share the Jitney/Treron palette */
---surface-deep:#E5D7B3;--surface-deep-raised:#7A7E6E;
-/* Text — Cola everywhere; muted is Cola at lower opacity. Inverse (on dark CTAs) uses Jitney. */
---text-primary:#4B3D2E;--text-muted:rgba(75,61,46,.72);--text-inverse:#E5D7B3;--text-inverse-muted:rgba(229,215,179,.72);
+/* Surfaces — Skimming Stone body with Treron cards */
+--surface-base:#D3CDBF;--surface-raised:#7A7E6E;--surface-sunken:#C3BDAE;
+/* Legacy deep surfaces share the Skimming Stone/Treron palette */
+--surface-deep:#D3CDBF;--surface-deep-raised:#7A7E6E;
+/* Text — Cola on body; James White on filled Hague Blue CTAs */
+--text-primary:#4B3D2E;--text-muted:rgba(75,61,46,.72);--text-inverse:#EDEADC;--text-inverse-muted:rgba(237,234,220,.72);
 /* CTA color — Hague Blue (buttons, outlined buttons, focus) */
 --accent:#263644;--accent-strong:#263644;--accent-hover:#324658;
 /* Text accent — Dayroom Yellow (eyebrows, em emphasis, hovers, link default) */
@@ -22,8 +22,8 @@
 /* Secondary (Treron for surfaces/subtle fills) */
 --secondary:#7A7E6E;--secondary-strong:#263644;
 /* Named Farrow & Ball aliases */
---jitney-f:#E5D7B3;--cola-f:#4B3D2E;--mouses-back:#E5D7B3;--james-white:#4B3D2E;
---alabaster:#E5D7B3;--linen:#E5D7B3;--oat:#7A7E6E;--pine:#E5D7B3;--pine-raised:#7A7E6E;
+--skimming-stone-f:#D3CDBF;--cola-f:#4B3D2E;--mouses-back:#D3CDBF;--james-white:#EDEADC;
+--alabaster:#D3CDBF;--linen:#D3CDBF;--oat:#7A7E6E;--pine:#D3CDBF;--pine-raised:#7A7E6E;
 --ink:#4B3D2E;--terracotta:#263644;--clay:#263644;--sage:#7A7E6E;--sage-deep:#263644;
 /* Hairlines — Cola at low opacity now since bg is light */
 --rule-on-light:rgba(75,61,46,.18);--rule-on-dark:rgba(75,61,46,.18);
