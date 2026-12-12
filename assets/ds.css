@@ -78,15 +78,15 @@ a[style*="border:2px solid #263644"]{color:#263644!important}
 --space-0:0;--space-half:4px;--space-1:8px;--space-1-5:12px;--space-2:16px;--space-3:24px;
 --space-4:32px;--space-6:48px;--space-8:64px;--space-12:96px;--space-16:128px;--space-20:160px;
 /* Layout */
---section-y:128px;--section-y-mobile:64px;
---content-max:1200px;--prose-max:640px;
---gutter:32px;--gutter-mobile:20px;
---card-padding:32px;--card-padding-mobile:24px;
---card-gap:24px;--card-gap-mobile:16px;
+--section-y:96px;--section-y-mobile:56px;
+--content-max:1120px;--prose-max:640px;
+--gutter:28px;--gutter-mobile:20px;
+--card-padding:28px;--card-padding-mobile:22px;
+--card-gap:20px;--card-gap-mobile:14px;
 --grid-columns:12; /* @kind other */
 --tap-min:44px;
 }
-@media (max-width:767px){:root{--section-y:64px;--gutter:20px;--card-padding:24px;--card-gap:16px}}
+@media (max-width:767px){:root{--section-y:56px;--gutter:20px;--card-padding:22px;--card-gap:14px}}
 :root{
 /* Nearly square. Rounded corners read as software; this reads as print. */
 --radius:2px;--radius-image:0;

@@ -30,13 +30,13 @@
     min-height: var(--tap-min) !important;
   }
 
-  /* Section rhythm: 128px desktop -> 64px mobile, 32px gutter -> 20px */
-  [style*="padding:128px 32px"] { padding: 64px 20px !important; }
-  [style*="padding:96px 32px 128px"] { padding: 56px 20px 64px !important; }
-  [style*="padding:96px 32px 64px"] { padding: 56px 20px 48px !important; }
-  [style*="padding:96px 32px"]:not([style*="128px"]):not([style*="64px"]) { padding: 56px 20px !important; }
-  [style*="padding:64px 32px 64px"] { padding: 48px 20px !important; }
-  [style*="padding:0 32px 128px"] { padding: 0 20px 64px !important; }
+  /* Section rhythm (tightened): new desktop literals -> mobile values */
+  [style*="padding:96px 28px"]:not([style*="72px"]):not([style*="48px"]):not([style*="0 28px"]) { padding: 56px 20px !important; }
+  [style*="padding:72px 28px 96px"] { padding: 48px 20px 56px !important; }
+  [style*="padding:72px 28px 48px"] { padding: 48px 20px 40px !important; }
+  [style*="padding:72px 28px"]:not([style*="96px"]):not([style*="48px"]) { padding: 48px 20px !important; }
+  [style*="padding:48px 28px 48px"] { padding: 40px 20px 40px !important; }
+  [style*="padding:0 28px 96px"] { padding: 0 20px 56px !important; }
   [style*="padding:16px 32px"] { padding: 16px 20px !important; }
   [style*="padding:18px 32px"] { padding: 18px 20px !important; }
 
