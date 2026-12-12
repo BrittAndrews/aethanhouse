@@ -3,18 +3,18 @@
    No italic cuts are loaded — italics are not used in this system. */
 :root{--font-display:"Libre Caslon Text",Georgia,"Times New Roman",serif;--font-ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
 :root{
-/* Farrow & Ball base — Mouse's Back body, Treron raised, Hague Blue CTA, Dayroom Yellow text accent */
---mb:#6B6250;--treron:#7A7E6E;--jw:#EDEADC;
+/* Farrow & Ball base — Jitney body, Treron raised, Hague Blue CTA, Cola text */
+--jitney:#E5D7B3;--treron:#7A7E6E;--cola:#4B3D2E;
 --hague-blue:#263644;--hague-blue-hover:#324658;
---dayroom-yellow:#E5D4A4;
 /* Legacy aliases retained */
+--mb:#E5D7B3;--jw:#4B3D2E;--dayroom-yellow:#4B3D2E;
 --studio-green:#263644;--studio-green-hover:#324658;
-/* Surfaces — unified dark warm palette, no light mode */
---surface-base:#6B6250;--surface-raised:#7A7E6E;--surface-sunken:#5C5443;
-/* Dark surfaces retained for legacy on-deep usage — also Mouse's Back / Treron */
---surface-deep:#6B6250;--surface-deep-raised:#7A7E6E;
-/* Text — James White everywhere; muted is James White at lower opacity */
---text-primary:#EDEADC;--text-muted:rgba(237,234,220,.72);--text-inverse:#EDEADC;--text-inverse-muted:rgba(237,234,220,.72);
+/* Surfaces — unified Jitney cream body with Treron cards */
+--surface-base:#E5D7B3;--surface-raised:#7A7E6E;--surface-sunken:#D4C39B;
+/* Legacy deep surfaces now share the Jitney/Treron palette */
+--surface-deep:#E5D7B3;--surface-deep-raised:#7A7E6E;
+/* Text — Cola everywhere; muted is Cola at lower opacity. Inverse (on dark CTAs) uses Jitney. */
+--text-primary:#4B3D2E;--text-muted:rgba(75,61,46,.72);--text-inverse:#E5D7B3;--text-inverse-muted:rgba(229,215,179,.72);
 /* CTA color — Hague Blue (buttons, outlined buttons, focus) */
 --accent:#263644;--accent-strong:#263644;--accent-hover:#324658;
 /* Text accent — Dayroom Yellow (eyebrows, em emphasis, hovers, link default) */
@@ -22,13 +22,13 @@
 /* Secondary (Treron for surfaces/subtle fills) */
 --secondary:#7A7E6E;--secondary-strong:#263644;
 /* Named Farrow & Ball aliases */
---mouses-back:#6B6250;--james-white:#EDEADC;
---alabaster:#6B6250;--linen:#6B6250;--oat:#7A7E6E;--pine:#6B6250;--pine-raised:#7A7E6E;
---ink:#EDEADC;--terracotta:#263644;--clay:#263644;--sage:#7A7E6E;--sage-deep:#263644;
-/* Hairlines — all James White at low opacity now since bg is dark */
---rule-on-light:rgba(237,234,220,.18);--rule-on-dark:rgba(237,234,220,.18);
+--jitney-f:#E5D7B3;--cola-f:#4B3D2E;--mouses-back:#E5D7B3;--james-white:#4B3D2E;
+--alabaster:#E5D7B3;--linen:#E5D7B3;--oat:#7A7E6E;--pine:#E5D7B3;--pine-raised:#7A7E6E;
+--ink:#4B3D2E;--terracotta:#263644;--clay:#263644;--sage:#7A7E6E;--sage-deep:#263644;
+/* Hairlines — Cola at low opacity now since bg is light */
+--rule-on-light:rgba(75,61,46,.18);--rule-on-dark:rgba(75,61,46,.18);
 /* Chip fill */
---chip-fill:rgba(237,234,220,.1);
+--chip-fill:rgba(75,61,46,.1);
 /* Focus */
 --focus-ring:#263644;
 }
