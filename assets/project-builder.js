@@ -192,30 +192,27 @@ function jumpTo(i) {
 }
 
 function report() {
-  var t2 = totals(), lo = t2[0], hi = t2[1];
   var sl = styleList(), arch = sl[0], personal = sl[1];
   var L = [];
-  L.push("AETHAN HOUSE \u00b7 PROJECT BUILDER");
+  L.push("AETHAN HOUSE \u00b7 PROJECT PROFILE");
   L.push("Project: " + (state.projectName || "Untitled"));
   L.push("");
   L.push("Home style: " + (arch.join(", ") || "not stated"));
   L.push("Personal style: " + (personal.join(", ") || "not stated"));
   L.push("");
-  L.push("Included in every project");
-  BASE.forEach(function (b) { L.push("  " + b.label + " \u2014 " + money(b.price[0])); });
-  L.push("");
-  L.push("Rooms");
+  L.push("Rooms I want help with:");
+  var hasRooms = false;
   state.rows.forEach(function (r) {
     var t = TIERS.find(function (x) { return x.id === r.tier; });
-    L.push("  " + r.room + " \u2014 " + (t ? t.name + " (" + range(t.price) + ")" : "no tier selected"));
-    ADDONS.forEach(function (a) { if (r.tier && r.addons[a.id]) L.push("      + " + a.label + " \u2014 " + range(a.price)); });
+    if (!t && !r.notes) return;
+    hasRooms = true;
+    L.push("  " + r.room + (t ? " \u2014 " + t.name : ""));
+    ADDONS.forEach(function (a) { if (r.tier && r.addons[a.id]) L.push("      + " + a.label); });
     if (r.notes) L.push("      Notes: " + r.notes);
   });
-  if (activeTiers().length) { L.push(""); L.push("  Consultation credited back \u2014 \u2212$150"); }
+  if (!hasRooms) L.push("  (no rooms customized yet)");
   L.push("");
-  L.push("Rough range: " + range([lo, hi]));
-  L.push("Design work only \u2014 not materials, furniture or labor. A range, not a quote.");
-  L.push("Final pricing is agreed before payment is expected.");
+  L.push("Every project is scoped individually. Pricing is agreed once we talk through the rooms.");
   L.push("");
   L.push("britt@aethanhouse.com \u00b7 Atlanta, Georgia");
   return L.join("\n");
@@ -234,26 +231,23 @@ function download() {
 
 function buildReceipt() {
   var lines = [];
-  BASE.forEach(function (b) {
-    lines.push({ label: b.label, note: b.note, value: money(b.price[0]),
-                 color: "#F2EBE1", indent: "0px", cursor: "default", onJump: function () {} });
-  });
   state.rows.forEach(function (r, i) {
-    if (!r.tier) return;
+    if (!r.tier && !r.notes) return;
     var t = TIERS.find(function (x) { return x.id === r.tier; });
-    lines.push({ label: r.room, note: t ? t.name : "", value: t ? range(t.price) : "",
-                 color: "#F2EBE1", indent: "0px", cursor: "pointer",
+    var label = r.room + (t ? " \u2014 " + t.name : "");
+    lines.push({ label: label, note: "", value: "",
+                 color: "#EDEADC", indent: "0px", cursor: "pointer",
                  onJump: function () { jumpTo(i); } });
     ADDONS.forEach(function (a) {
       if (!r.addons[a.id]) return;
-      lines.push({ label: a.label, note: "Added to " + r.room.toLowerCase(), value: range(a.price),
-                   color: "#A8A093", indent: "16px", cursor: "pointer",
+      lines.push({ label: "+ " + a.label, note: "", value: "",
+                   color: "rgba(237,234,220,.72)", indent: "16px", cursor: "pointer",
                    onJump: function () { jumpTo(i); } });
     });
   });
-  if (activeTiers().length) {
-    lines.push({ label: "Consultation credited", note: "Your $150 goes toward the work", value: "\u2212$150",
-                 color: "#C87F55", indent: "0px", cursor: "default", onJump: function () {} });
+  if (!lines.length) {
+    lines.push({ label: "No rooms selected yet", note: "", value: "",
+                 color: "rgba(237,234,220,.5)", indent: "0px", cursor: "default", onJump: function () {} });
   }
   return lines;
 }
