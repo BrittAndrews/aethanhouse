@@ -1,0 +1,8 @@
+# Temporary one-pager. The full multi-page site lives on the `full-site`
+# branch; these keep any link that was shared before it was paused working.
+/projects          /          301
+/services          /          301
+/about             /          301
+/project-builder   /          301
+/project-*         /          301
+/contact           /#consult  301

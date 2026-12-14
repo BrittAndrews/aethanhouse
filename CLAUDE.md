@@ -4,6 +4,28 @@ A single reference file so future Claude sessions (in Code or chat) start with t
 
 ---
 
+## ⚠️ Current state: temporary one-pager (Dec 2026)
+
+`main` is deliberately **not** the full ten-page site right now. It is a simplified
+single-page site put up for a client meeting while the full build is being finalised.
+
+- **The full ten-page site is on the `full-site` branch** (also on GitHub), at the
+  commit that was live before this. Nothing was deleted — only removed from `main`.
+- **To restore it:** `git checkout main && git checkout full-site -- . && git commit`
+  Then delete `_redirects` and `assets/onepager/`.
+- Netlify settings were not touched; it still deploys `main`.
+- The one-pager uses the same tokens, palette and type as everything below. The
+  Netlify form keeps `name="contact"`, so submissions still land in the same place.
+- `_redirects` sends old URLs (`/services`, `/projects`, …) to `/`.
+- `assets/onepager/` holds two photos re-cropped to remove a generated-image
+  sparkle watermark in the lower-right corner. **The originals still have it** —
+  `birmingham/after_dining.jpg` and `bathroom/after_vanity.jpg`. Fix before the
+  full site goes back up.
+
+Everything below describes the full site and still applies to it.
+
+---
+
 ## Brand
 
 - **Name:** Aethan House
