@@ -17,8 +17,8 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
 /* The nav is fixed, so it overlays whatever sits at the top of the viewport.
    Give the first section after the hero enough headroom that its heading is
    never under the bar at the moment the bar appears. */
-#intro > div{padding-top:140px}
-@media (max-width:860px){ #intro > div{padding-top:112px !important} }
+#work > div{padding-top:140px !important}
+@media (max-width:860px){ #work > div{padding-top:112px !important} }
 
 /* --- Full-screen title header ------------------------------------------ */
 #hero{
@@ -38,7 +38,7 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
 .hero-byline{
   font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;
   font-size:clamp(17px,2.1vw,25px);line-height:1.45;color:#EDEADC;
-  margin:32px 0 0;
+  margin:32px 0 0;text-wrap:balance;
 }
 .hero-title{position:relative}
 /* Flanking labels sit on the second line's midline, in the gutters either
@@ -90,21 +90,11 @@ html{scroll-behavior:smooth;scroll-padding-top:92px}
 <span class="hero-label hero-label-r" aria-hidden="true">Fine Art</span>
 <h1 class="hero-name">Aethan<br>House</h1>
 </div>
-<p class="hero-byline">Interior design and fine art by Britt Andrews</p>
+<p class="hero-byline">Atlanta based home designs by Britt&nbsp;Andrews</p>
 </div>
-<a class="hero-scroll" href="#intro">Scroll</a>
+<a class="hero-scroll" href="#work">Scroll</a>
 </header>
 
-<section id="intro">
-<div style="max-width:1120px;margin:0 auto;padding:96px 28px">
-<h2 style="font:400 44px/1.12 'Libre Caslon Text',Georgia,serif;letter-spacing:-.01em;margin:0;max-width:20ch;text-wrap:pretty">A style guide for your house, <em>designed for real life</em>.</h2>
-<p style="font-size:19px;line-height:1.6;color:#4B3D2E;max-width:640px;margin:24px 0 0">I define how your home should look, room by room, and hand you the document to execute it — with your builder, your contractor, or on your own weekends.</p>
-<div style="display:flex;gap:16px;margin-top:48px;flex-wrap:wrap">
-<a href="#consult" style="background:#263644;color:#EDEADC;padding:16px 32px;border-radius:4px;font:500 14px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none">Request a consultation</a>
-<a href="#work" style="border:2px solid #263644;color:#263644;padding:16px 32px;border-radius:4px;font:500 14px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none">See the work</a>
-</div>
-</div>
-</section>
 
 <section id="work">
 <div style="max-width:1120px;margin:0 auto;padding:96px 28px">
