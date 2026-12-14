@@ -13,41 +13,98 @@
 em{color:#4B3D2E}a{color:#4B3D2E}a:hover{color:#4B3D2E}
 input,textarea{font-family:Inter,system-ui,sans-serif;font-size:16px;color:#4B3D2E;background:#D3CDBF;border:2px solid #263644;border-radius:4px;padding:14px 16px;width:100%}
 input:focus,textarea:focus,button:focus{outline:2px solid #263644;outline-offset:3px}
-html{scroll-behavior:smooth}
-/* Keep the header on one line on a phone, and give the hero a single
-   portrait image instead of the triptych, which letterboxes at 375px. */
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+/* The nav is fixed, so it overlays whatever sits at the top of the viewport.
+   Give the first section after the hero enough headroom that its heading is
+   never under the bar at the moment the bar appears. */
+#intro > div{padding-top:140px}
+@media (max-width:860px){ #intro > div{padding-top:112px !important} }
+
+/* --- Full-screen title header ------------------------------------------ */
+#hero{
+  position:relative;min-height:100vh;min-height:100svh;
+  display:flex;align-items:center;justify-content:center;
+  padding:80px 28px;overflow:hidden;
+  background:linear-gradient(rgba(75,61,46,.50),rgba(75,61,46,.70)),
+             url("assets/onepager/hero.jpg") center/cover no-repeat;
+  -webkit-font-smoothing:antialiased;
+}
+.hero-inner{width:100%;max-width:1240px;text-align:center}
+.hero-name{
+  font-family:'Libre Caslon Text',Georgia,serif;font-weight:700;
+  font-size:clamp(44px,18vw,240px);line-height:.88;letter-spacing:-.01em;
+  text-transform:uppercase;color:#EDEADC;margin:0;
+}
+.hero-byline{
+  font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;
+  font-size:clamp(17px,2.1vw,25px);line-height:1.45;color:#EDEADC;
+  margin:32px 0 0;
+}
+.hero-title{position:relative}
+/* Flanking labels sit on the second line's midline, in the gutters either
+   side of it — hidden below 1150px, where that gutter closes up. */
+.hero-label{
+  position:absolute;top:72%;transform:translateY(-50%);
+  font:500 11px/1.3 Inter,sans-serif;letter-spacing:.16em;
+  text-transform:uppercase;color:#EDEADC;white-space:nowrap;
+}
+.hero-label-l{left:0}
+.hero-label-r{right:0}
+.hero-scroll{
+  position:absolute;left:50%;bottom:36px;transform:translateX(-50%);
+  font:500 11px/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;
+  color:#EDEADC !important;text-decoration:none;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+.hero-scroll::after{content:"";width:1px;height:28px;background:rgba(237,234,220,.6)}
+@media (max-width:1150px){ .hero-label{display:none} }
 @media (max-width:480px){
-  nav a[href="#top"]{font-size:22px !important}
+  #hero{padding:72px 20px}
+  .hero-scroll{bottom:24px}
+  nav a[href="#hero"]{font-size:22px !important}
   nav a[href="#consult"]{padding:10px 14px !important;font-size:11px !important}
 }
+
+/* Nav is hidden until the hero has been scrolled past (see script below). */
+#nav{transform:translateY(-100%);transition:transform .35s ease;will-change:transform}
+#nav.is-visible{transform:translateY(0)}
+@media (prefers-reduced-motion:reduce){ #nav{transition:none} }
 </style>
+<noscript><style>#nav{transform:none}</style></noscript>
 </head>
 <body>
 <div style="background:#D3CDBF;color:#4B3D2E;font:400 16px/1.65 Inter,system-ui,sans-serif">
 
-<nav style="position:sticky;top:0;z-index:10;background:rgba(211,205,191,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(75,61,46,.18)">
+<nav id="nav" style="position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(211,205,191,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(75,61,46,.18)">
 <div style="max-width:1120px;margin:0 auto;padding:20px 32px;display:flex;align-items:center;gap:32px">
-<a href="#top" style="font:400 28px/1 'Libre Caslon Text',Georgia,serif;letter-spacing:-.01em;color:#4B3D2E;text-decoration:none;white-space:nowrap">Aethan House</a>
+<a href="#hero" style="font:400 28px/1 'Libre Caslon Text',Georgia,serif;letter-spacing:-.01em;color:#4B3D2E;text-decoration:none;white-space:nowrap">Aethan House</a>
 <span style="flex:1"></span>
 <a href="#consult" style="background:#263644;color:#EDEADC;padding:12px 20px;border-radius:4px;font:500 12px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none">Book a Consultation</a>
 </div>
 </nav>
 
-<section id="top" style="max-width:1120px;margin:0 auto;padding:72px 28px 48px">
-<h1 style="font:400 64px/1.05 'Libre Caslon Text',Georgia,serif;letter-spacing:-.01em;margin:0;max-width:20ch;text-wrap:pretty">A style guide for your house, <em>designed for real life</em>.</h1>
+<header id="hero">
+<div class="hero-inner">
+<div class="hero-title">
+<span class="hero-label hero-label-l" aria-hidden="true">Interior Design</span>
+<span class="hero-label hero-label-r" aria-hidden="true">Fine Art</span>
+<h1 class="hero-name">Aethan<br>House</h1>
+</div>
+<p class="hero-byline">Interior design and fine art by Britt Andrews</p>
+</div>
+<a class="hero-scroll" href="#intro">Scroll</a>
+</header>
+
+<section id="intro">
+<div style="max-width:1120px;margin:0 auto;padding:96px 28px">
+<h2 style="font:400 44px/1.12 'Libre Caslon Text',Georgia,serif;letter-spacing:-.01em;margin:0;max-width:20ch;text-wrap:pretty">A style guide for your house, <em>designed for real life</em>.</h2>
 <p style="font-size:19px;line-height:1.6;color:#4B3D2E;max-width:640px;margin:24px 0 0">I define how your home should look, room by room, and hand you the document to execute it — with your builder, your contractor, or on your own weekends.</p>
 <div style="display:flex;gap:16px;margin-top:48px;flex-wrap:wrap">
 <a href="#consult" style="background:#263644;color:#EDEADC;padding:16px 32px;border-radius:4px;font:500 14px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none">Request a consultation</a>
 <a href="#work" style="border:2px solid #263644;color:#263644;padding:16px 32px;border-radius:4px;font:500 14px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none">See the work</a>
 </div>
+</div>
 </section>
-
-<figure style="margin:0;background:#EDEADC">
-<picture>
-<source media="(max-width:860px)" srcset="assets/projects/birmingham/after_full_kitchen.jpg">
-<img src="assets/hero-triptych.jpg" alt="Three Aethan House interiors — a Craftsman dining room, a galley kitchen, and a nursery millwork wall" style="width:100%;height:auto;display:block">
-</picture>
-</figure>
 
 <section id="work">
 <div style="max-width:1120px;margin:0 auto;padding:96px 28px">
@@ -158,6 +215,29 @@ html{scroll-behavior:smooth}
 
 </div>
 <script>
+  // Reveal the nav only once the full-screen header has been scrolled past.
+  // Observing the header itself means the nav appears exactly when the last
+  // pixel of it leaves the viewport, at whatever height that happens to be.
+  (function () {
+    var nav = document.getElementById('nav');
+    var hero = document.getElementById('hero');
+    if (!nav || !hero) return;
+
+    function set(show) { nav.classList.toggle('is-visible', show); }
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        set(!entries[0].isIntersecting);
+      }, { threshold: 0 }).observe(hero);
+    } else {
+      var onScroll = function () {
+        set(window.pageYOffset >= hero.offsetHeight);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
+  })();
+
   // Post to Netlify Forms, then swap the form for the confirmation block.
   // If the POST fails — running locally, or Netlify unreachable — say so and
   // offer the mailto instead.

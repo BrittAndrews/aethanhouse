@@ -17,7 +17,12 @@ single-page site put up for a client meeting while the full build is being final
 - The one-pager uses the same tokens, palette and type as everything below. The
   Netlify form keeps `name="contact"`, so submissions still land in the same place.
 - `_redirects` sends old URLs (`/services`, `/projects`, …) to `/`.
-- `assets/onepager/` holds two photos re-cropped to remove a generated-image
+- The header is a full-viewport title card: `AETHAN HOUSE` in Libre Caslon Text
+  700, all caps, over `assets/onepager/hero.jpg` with a Cola scrim. The nav is
+  `position:fixed` and hidden until an IntersectionObserver reports the header
+  has left the viewport — see `#nav` in the page's own `<style>` and the first
+  script block.
+- `assets/onepager/` also holds two photos re-cropped to remove a generated-image
   sparkle watermark in the lower-right corner. **The originals still have it** —
   `birmingham/after_dining.jpg` and `bathroom/after_vanity.jpg`. Fix before the
   full site goes back up.
